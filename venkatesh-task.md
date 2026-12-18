@@ -2,7 +2,7 @@
 
 Project title: **Public Grievances Submission Form**
 
-The frontend is complete. It contains a Bootstrap form, custom CSS, jQuery validation and animations. Your half is to connect the form to PHP and MySQL, retrieve and display the submitted grievance, and host the completed application.
+The frontend is complete. It contains a Bootstrap form, custom CSS, jQuery validation and animations. Your half is to connect the form to PHP and MySQL, retrieve and display the submitted grievance, test the backend locally and push your changes to GitHub. Suyash will handle hosting and assignment submission.
 
 ## 1. Database setup
 
@@ -47,17 +47,33 @@ The valid issue types are `Roads and Infrastructure`, `Water Supply`, `Waste and
 - Show a clear success message and a link back to `index.html`. If validation or insertion fails, show a helpful error message and allow the user to retry.
 - Keep individual grievances private. If a separate records list is added for demonstration, restrict access so applicants' contact information and attachments are not visible to the public.
 
-## 5. Test and host
+## 5. Test locally
 
 - Test PHP locally using a PHP/MySQL environment such as XAMPP. Place the project in the local `htdocs` folder and import `database.sql`.
 - Submit a valid grievance with multiple checkboxes, with and without an attachment. Verify that the database contains the record and that the browser displays the retrieved data.
 - Test missing required fields, invalid email and mobile number, invalid checkbox values, and an invalid or oversized attachment. Check that bad data is rejected by PHP.
-- Select a host that supports PHP and MySQL, such as InfinityFree. Create the database, import the SQL schema, configure the server-side database connection and upload the completed application.
-- Verify the hosted application in the browser before submitting the two links.
+- Provide sample database configuration or setup instructions with the code so Suyash can configure the production database during hosting.
 
-## Submission links
+## 6. Push your work to GitHub
 
-- GitHub: https://github.com/suyashkumar102/Web-Lab-Assignment-2
-- Hosted application: Add the final public URL after deployment.
+Repository: https://github.com/suyashkumar102/Web-Lab-Assignment-2
+
+Once Suyash has pushed the frontend, clone the repository and work on a backend branch:
+
+```bash
+git clone https://github.com/suyashkumar102/Web-Lab-Assignment-2.git
+cd Web-Lab-Assignment-2
+git switch -c venkatesh-backend
+```
+
+After completing and testing the backend, commit and push your source files, SQL schema and setup instructions:
+
+```bash
+git add .
+git commit -m "Implement grievance submission backend"
+git push -u origin venkatesh-backend
+```
+
+Suyash will merge the backend branch, configure hosting and submit the finished website link. Leave database credentials and any real uploaded files out of Git.
 
 Do not change the form input names unless you update the HTML and PHP together.
