@@ -120,8 +120,14 @@ if ($errors) {
     errorPage(implode(' ', array_unique($errors)));
 }
 
+$transactionStarted = false;
 try {
     require __DIR__ . '/db.php';
+    if (!$db->begin_transaction()) {
+        throw new RuntimeException('Could not start the grievance transaction.');
+    }
+    $transactionStarted = true;
+
     $issueJson = json_encode($issues, JSON_THROW_ON_ERROR);
     $insert = $db->prepare('INSERT INTO grievances (full_name, email, mobile, city, subject, issue_location, issue_types, priority, description, attachment_filename) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     if (!$insert) {
@@ -135,16 +141,35 @@ try {
     $insert->close();
 
     $select = $db->prepare('SELECT id, full_name, email, mobile, city, subject, issue_location, issue_types, priority, description, attachment_filename, submitted_at FROM grievances WHERE id = ?');
-    $select->bind_param('i', $id);
-    $select->execute();
-    $record = $select->get_result()->fetch_assoc();
+    if (!$select || !$select->bind_param('i', $id) || !$select->execute()) {
+        throw new RuntimeException('Could not query the saved grievance.');
+    }
+    $result = $select->get_result();
+    $record = $result ? $result->fetch_assoc() : null;
     $select->close();
     if (!$record) {
         throw new RuntimeException('The saved grievance could not be retrieved.');
     }
+
+    // Keep the insert pending until the saved record is available for confirmation.
+    if (!$db->commit()) {
+        throw new RuntimeException('Could not commit the grievance record.');
+    }
+    $transactionStarted = false;
 } catch (Throwable $exception) {
-    if ($storedPath && is_file($storedPath)) {
-        unlink($storedPath);
+    $canRemoveAttachment = !$transactionStarted;
+    if ($transactionStarted) {
+        try {
+            $canRemoveAttachment = $db->rollback();
+        } catch (Throwable $rollbackException) {
+            error_log($rollbackException->getMessage());
+        }
+        if (!$canRemoveAttachment) {
+            error_log('Grievance rollback failed. Keeping the attachment because the database state could not be confirmed.');
+        }
+    }
+    if ($canRemoveAttachment && $storedPath && is_file($storedPath) && !unlink($storedPath)) {
+        error_log('Could not remove the attachment after the grievance failed.');
     }
     error_log($exception->getMessage());
     errorPage('There was a problem saving your grievance. Please try again later.');

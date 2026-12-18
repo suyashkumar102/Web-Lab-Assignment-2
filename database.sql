@@ -1,8 +1,4 @@
-CREATE DATABASE IF NOT EXISTS public_grievances
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE public_grievances;
+-- Import this schema into the selected database.
 
 CREATE TABLE IF NOT EXISTS grievances (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
