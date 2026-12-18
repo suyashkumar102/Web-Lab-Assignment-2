@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Grievances Submission Form</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <h1>Public Grievances Submission Form</h1>
+            <p>Submit a complaint about public services or civic issues in your area.</p>
+        </div>
+    </header>
+
+    <main class="container form-container">
+        <div class="form-box">
+            <div class="form-intro">
+                <h2>Grievance Registration</h2>
+                <p>Fill in your details and provide information about the issue. Fields marked <span class="required">*</span> are required.</p>
+            </div>
+
+            <div class="alert alert-danger" id="formAlert" role="alert">
+                Please correct the highlighted fields before submitting the form.
+            </div>
+
+            <form id="grievanceForm" action="submit.php" method="post" enctype="multipart/form-data" novalidate>
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="fullName">Full Name <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="fullName" name="full_name" maxlength="100" autocomplete="name" required>
+                            <div class="invalid-feedback">Please enter your full name.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                            <input class="form-control" type="email" id="email" name="email" maxlength="150" autocomplete="email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="mobile">Mobile Number <span class="required">*</span></label>
+                            <input class="form-control" type="tel" id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" required>
+                            <div class="invalid-feedback">Enter a 10-digit mobile number.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="city">City / Town <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="city" name="city" maxlength="100" autocomplete="address-level2" required>
+                            <div class="invalid-feedback">Please enter your city or town.</div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Grievance Details</legend>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="subject">Subject of Grievance <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="subject" name="subject" maxlength="120" placeholder="Example: Damaged road near the bus stop" required>
+                            <div class="invalid-feedback">Please enter a subject.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="location">Location of Issue <span class="required">*</span></label>
+                            <input class="form-control" type="text" id="location" name="issue_location" maxlength="200" placeholder="Area, street or nearby landmark" required>
+                            <div class="invalid-feedback">Please specify where the issue is located.</div>
+                        </div>
+                        <div class="col-12">
+                            <fieldset class="issue-fieldset">
+                                <legend class="form-label">Type of Issue <span class="required">*</span></legend>
+                                <p class="form-text mt-0 mb-2">Select all that apply.</p>
+                                <div class="row g-2">
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Roads and Infrastructure" id="issueRoads">
+                                            <label class="form-check-label" for="issueRoads">Roads and Infrastructure</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Water Supply" id="issueWater">
+                                            <label class="form-check-label" for="issueWater">Water Supply</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Waste and Sanitation" id="issueWaste">
+                                            <label class="form-check-label" for="issueWaste">Waste and Sanitation</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Street Lighting" id="issueLighting">
+                                            <label class="form-check-label" for="issueLighting">Street Lighting</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Drainage" id="issueDrainage">
+                                            <label class="form-check-label" for="issueDrainage">Drainage</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input issue-checkbox" type="checkbox" name="issue_types[]" value="Other" id="issueOther">
+                                            <label class="form-check-label" for="issueOther">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-danger small d-none mt-2" id="issuesError">Select at least one type of issue.</div>
+                            </fieldset>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="priority">Priority <span class="required">*</span></label>
+                            <select class="form-select" id="priority" name="priority" required>
+                                <option value="">Select priority</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a priority level.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="description">Description <span class="required">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="5" minlength="20" maxlength="1500" placeholder="Describe the problem and how it affects the public." required></textarea>
+                            <div class="invalid-feedback">Please enter a description of at least 20 characters.</div>
+                            <div class="form-text text-end"><span id="characterCount">0</span> / 1500 characters</div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Supporting Document</legend>
+                    <label class="form-label" for="attachment">Upload a photo or document (optional)</label>
+                    <input class="form-control" id="attachment" name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf" aria-describedby="attachmentHelp">
+                    <div class="invalid-feedback" id="attachmentError">Use a JPG, PNG or PDF file of 2 MB or less.</div>
+                    <div class="form-text" id="attachmentHelp">Accepted formats: JPG, PNG or PDF. Maximum size: 2 MB.</div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Submit Grievance</button>
+                    <button class="btn btn-outline-secondary" type="reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <p>Web Programming Lab &middot; Assignment 2</p>
+    </footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+body {
+    background-color: #eef3f5;
+    color: #253c43;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-header {
+    background-color: #174c58;
+    border-bottom: 4px solid #4c9b98;
+    color: white;
+    padding: 28px 15px;
+}
+
+.page-header .container {
+    max-width: 900px;
+}
+
+.page-header h1 {
+    font-size: 1.85rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #d9edef;
+    margin: 0;
+}
+
+.form-container {
+    max-width: 900px;
+    margin: 28px auto;
+}
+
+.form-box {
+    background-color: white;
+    border: 1px solid #d5e0e3;
+    border-radius: 7px;
+    padding: 30px;
+    box-shadow: 0 2px 5px rgba(30, 65, 75, 0.07);
+}
+
+.form-intro h2 {
+    color: #174c58;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.form-intro p {
+    color: #596d72;
+    margin-bottom: 22px;
+}
+
+fieldset {
+    margin-bottom: 25px;
+}
+
+fieldset > legend {
+    color: #174c58;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-bottom: 1px solid #d7e3e6;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.required {
+    color: #b52e2e;
+}
+
+.issue-fieldset {
+    margin: 0;
+}
+
+.issue-fieldset > legend {
+    font-size: 1rem;
+    color: inherit;
+    padding: 0;
+    margin-bottom: 4px;
+    border: 0;
+}
+
+.form-check-input:checked {
+    background-color: #206c75;
+    border-color: #206c75;
+}
+
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: #478d96;
+    box-shadow: 0 0 0 0.2rem rgba(32, 108, 117, 0.16);
+}
+
+.btn-primary {
+    background-color: #206c75;
+    border-color: #206c75;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #174c58;
+    border-color: #174c58;
+}
+
+.form-actions {
+    border-top: 1px solid #d7e3e6;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#formAlert {
+    display: none;
+}
+
+.page-footer {
+    text-align: center;
+    color: #596d72;
+    font-size: 0.9rem;
+    padding: 8px 12px 20px;
+}
+
+@media (max-width: 576px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-box {
+        padding: 18px;
+    }
+
+    .form-container {
+        margin-top: 18px;
+    }
+}
